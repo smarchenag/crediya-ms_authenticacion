@@ -1,0 +1,35 @@
+server:
+  port: 8181
+spring:
+  application:
+    name: "ms_autenticacion"
+  devtools:
+    add-properties: false
+  h2:
+    console:
+      enabled: true
+      path: "/h2"
+  profiles:
+    include: null
+adapters:
+  r2dbc:
+    host: "localhost"
+    port: "5435"
+    database: "crediya_db"
+    schema: "public"
+    username: "admin"
+    password: "admin123"
+jwt:
+  secret: "b4b7bd213223abe03e6ad5fc99d9c66b756690f2b4b7bd213223abe03e6ad5fc99d9c66b756690f2b4b7bd213223abe03e6ad5fc99d9c66b756690f2"
+  expiration: 3600000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"

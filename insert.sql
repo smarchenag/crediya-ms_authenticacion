@@ -1,0 +1,1 @@
+INSERT INTO rol (nombre,descripcion) VALUES ('ADMIN','Rol para usuario administrador'),('ASESOR','Rol para usuario asesor'),('CLIENTE','Rol para usuario cliente');
