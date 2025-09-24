@@ -15,6 +15,8 @@ public class RouterRest {
     public RouterFunction<ServerResponse> routerFunction(Handler handler) {
         return route(POST("/api/v1/register"), handler::registrarUsuarioHandler)
                 .andRoute(POST("/api/v1/login"), handler::loginUsuarioHandler)
+                .andRoute(GET("/api/v1/findUser/{idCliente}"), handler::findUsuarioByIdHandler)
+                .andRoute(GET("/api/v1/findUser2/{documento}"), handler::findUsuarioByDocumento)
                 //.and(route(GET("/api/otherusercase/path"), handler::listenGETOtherUseCase))
                 ;
     }

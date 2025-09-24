@@ -9,4 +9,7 @@ public interface UsuarioAdapterRepository extends ReactiveCrudRepository<Usuario
 
     @Query("select * from usuario where correo_electronico = :correo")
     Mono<UsuarioEntity> findUsuarioByCorreo(String correo);
+
+    @Query("select * from usuario where documento_identidad = :documento")
+    Mono<UsuarioEntity> findUsuarioByDocumento(String documento);
 }

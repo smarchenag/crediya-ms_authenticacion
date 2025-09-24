@@ -1,5 +1,6 @@
 package co.com.crediya.r2dbc.security.jwt;
 
+import co.com.crediya.model.usuario.Usuario;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -9,7 +10,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
-import java.security.Key;
 import java.util.Date;
 import java.util.logging.Logger;
 
@@ -25,13 +25,17 @@ public class JwtProvider {
     private Integer expiration;
 
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(UserDetails userDetails, Usuario usuario) {
         return Jwts.builder()
                 .subject(userDetails.getUsername())
+                .claim("correoElectronico",usuario.getCorreoElectronico())
+                .claim("documentoIdentidad",usuario.getDocumentoIdentidad())
+                .claim("nombre",usuario.getNombre() + " " + usuario.getApellido())
+                .claim("salario",usuario.getSalarioBase())
                 .claim("roles", userDetails.getAuthorities())
                 .issuedAt(new Date())
                 .expiration(new Date(new Date().getTime() + expiration))
-                .signWith(getKey(secret))
+                .signWith(getKey(secret),SignatureAlgorithm.HS256)
                 .compact();
     }
 

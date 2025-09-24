@@ -12,4 +12,5 @@ public interface UsuarioRepository {
     Mono<Usuario> getUsuarioByCorreo(String correo);
     Mono<Usuario> registrarUsuario(Usuario usuario);
     Mono<Token> login (Login login);
+    Mono<Usuario> getUsuarioByDocumento(String documento);
 }

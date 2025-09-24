@@ -1,4 +1,5 @@
 package co.com.crediya.model.usuario;
+import co.com.crediya.model.rol.Rol;
 import lombok.Builder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,5 +25,5 @@ public class Usuario {
     private String password;
     private Double salarioBase;
     private LocalDate fechaNacimiento;
-    private String rol;
+    private Rol rol;
 }
